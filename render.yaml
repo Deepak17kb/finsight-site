@@ -1,0 +1,20 @@
+# Render Blueprint for the hosted demo (free instance). Render asks for the two keys when the Blueprint is applied;
+# they are stored as Render secrets, never in this repo.
+services:
+  - type: web
+    name: finsight-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FINSIGHT_DEMO
+        value: "1"
+      - key: FINSIGHT_ENV
+        value: demo
+      - key: FINSIGHT_CORS_ORIGINS
+        value: https://deepak17kb.github.io

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-18T19:00:56.479374+00:00",
+  "tables": {
+    "companies": {
+      "rows": 26,
+      "sha256": "49872a9e6f0436f3b36824157ec4ded410bd3b935424d5ecb4ebc22287e1416c"
+    },
+    "financial_facts": {
+      "rows": 14432,
+      "sha256": "d5e68866b2e1ba38df17fd44443a4231da0977567cd79356a5cfcefefbc8ca11"
+    },
+    "prices": {
+      "rows": 58652,
+      "sha256": "c96df581a51556ec80ba1c3739598adeacb4ff6267b80a7ba46348649c7680ee"
+    },
+    "data_quality_flags": {
+      "rows": 74,
+      "sha256": "bf1b5e0aafb9b574513be8b7cab3fc0e580ff989fe4e7825e85367e8aa62ce24"
+    },
+    "audit_reports": {
+      "rows": 431,
+      "sha256": "6f9b5e31569f08006524b133bdcaa1c8c361d7d2613f9d9a5fa7bd5f2bcd4d1c"
+    },
+    "board_snapshots": {
+      "rows": 208,
+      "sha256": "00ba238f0f545946f93a1a0ccd26884a27616f0e1a7e82683e95d72f06891e8f"
+    },
+    "shareholding": {
+      "rows": 970,
+      "sha256": "c2b0d38de7795ebbcdb8da1feea4021792b052c744c85c23420d0486af68d85a"
+    },
+    "governance_events": {
+      "rows": 94,
+      "sha256": "093ffa1fad83ec73b93b9b0a3e713f46821a6f49fd4ac7ccca3aada77c6646fa"
+    },
+    "pledge_snapshots": {
+      "rows": 105,
+      "sha256": "817e64a23bcccec7eb7f5edc4a3b9e30c722c5c4cb0cffaa7012598d5e507f94"
+    }
+  },
+  "data_as_of": "2026-12-18T15:36:27.400392+00:00"
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="ledger">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinSight · Equity research</title>
+  <meta name="description" content="Equity research assistant for 26 listed Indian IT, AI and fintech companies. Answers cite filed figures and report pages.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9bfff'/%3E%3Cstop offset='.5' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2348cbe6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 22V10h10M9 16h8' stroke='%230a0820' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="finsight-api" content="https://finsight-demo-g4a2.onrender.com">
+  <meta name="finsight-snap" content="snap/">
+  <script type="application/json" id="finsight-snap-index">["companies.json", "companies_BSE.json", "companies_CAMS.json", "companies_CDSL.json", "companies_COFORGE.json", "companies_CYIENT.json", "companies_HAPPSTMNDS.json", "companies_HCLTECH.json", "companies_INFY.json", "companies_KFINTECH.json", "companies_KPITTECH.json", "companies_LATENTVIEW.json", "companies_LTM.json", "companies_LTTS.json", "companies_MAPMYINDIA.json", "companies_MPHASIS.json", "companies_OFSS.json", "companies_PAYTM.json", "companies_PERSISTENT.json", "companies_POLICYBZR.json", "companies_TANLA.json", "companies_TATAELXSI.json", "companies_TATATECH.json", "companies_TCS.json", "companies_TECHM.json", "companies_WIPRO.json", "companies_ZENSARTECH.json", "health.json", "market.json", "market_race.json", "market_results_limit_10.json", "market_results_limit_6.json", "market_results_limit_8.json", "redteam_latest.json", "screener.json", "screener_metric_debt_to_equity_period_annual_3A2023.json", "screener_metric_debt_to_equity_period_annual_3A2024.json", "screener_metric_debt_to_equity_period_annual_3A2025.json", "screener_metric_debt_to_equity_period_annual_3A2026.json", "screener_metric_debt_to_equity_period_quarter_3A2026_3A3.json", "screener_metric_debt_to_equity_period_quarter_3A2026_3A4.json", "screener_metric_debt_to_equity_period_quarter_3A2027_3A1.json", "screener_metric_debt_to_equity_period_quarter_3A2027_3A2.json", "screener_metric_net_margin_period_annual_3A2023.json", "screener_metric_net_margin_period_annual_3A2024.json", "screener_metric_net_margin_period_annual_3A2025.json", "screener_metric_net_margin_period_annual_3A2026.json", "screener_metric_net_margin_period_quarter_3A2026_3A3.json", "screener_metric_net_margin_period_quarter_3A2026_3A4.json", "screener_metric_net_margin_period_quarter_3A2027_3A1.json", "screener_metric_net_margin_period_quarter_3A2027_3A2.json", "screener_metric_net_profit_yoy_period_annual_3A2023.json", "screener_metric_net_profit_yoy_period_annual_3A2024.json", "screener_metric_net_profit_yoy_period_annual_3A2025.json", "screener_metric_net_profit_yoy_period_annual_3A2026.json", "screener_metric_net_profit_yoy_period_quarter_3A2026_3A3.json", "screener_metric_net_profit_yoy_period_quarter_3A2026_3A4.json", "screener_metric_net_profit_yoy_period_quarter_3A2027_3A1.json", "screener_metric_net_profit_yoy_period_quarter_3A2027_3A2.json", "screener_metric_operating_margin.json", "screener_metric_operating_margin_period_annual_3A2023.json", "screener_metric_operating_margin_period_annual_3A2024.json", "screener_metric_operating_margin_period_annual_3A2025.json", "screener_metric_operating_margin_period_annual_3A2026.json", "screener_metric_operating_margin_period_quarter_3A2026_3A3.json", "screener_metric_operating_margin_period_quarter_3A2026_3A4.json", "screener_metric_operating_margin_period_quarter_3A2027_3A1.json", "screener_metric_operating_margin_period_quarter_3A2027_3A2.json", "screener_metric_revenue.json", "screener_metric_revenue_period_annual_3A2023.json", "screener_metric_revenue_period_annual_3A2024.json", "screener_metric_revenue_period_annual_3A2025.json", "screener_metric_revenue_period_annual_3A2026.json", "screener_metric_revenue_period_quarter_3A2026_3A3.json", "screener_metric_revenue_period_quarter_3A2026_3A4.json", "screener_metric_revenue_period_quarter_3A2027_3A1.json", "screener_metric_revenue_period_quarter_3A2027_3A2.json", "screener_metric_revenue_yoy.json", "screener_metric_revenue_yoy_period_annual_3A2023.json", "screener_metric_revenue_yoy_period_annual_3A2024.json", "screener_metric_revenue_yoy_period_annual_3A2025.json", "screener_metric_revenue_yoy_period_annual_3A2026.json", "screener_metric_revenue_yoy_period_quarter_3A2026_3A3.json", "screener_metric_revenue_yoy_period_quarter_3A2026_3A4.json", "screener_metric_revenue_yoy_period_quarter_3A2027_3A1.json", "screener_metric_revenue_yoy_period_quarter_3A2027_3A2.json", "screener_metric_roe_period_annual_3A2023.json", "screener_metric_roe_period_annual_3A2024.json", "screener_metric_roe_period_annual_3A2025.json", "screener_metric_roe_period_annual_3A2026.json", "trust.json"]</script>
+  <link rel="preload" href="snap/health.json" as="fetch" crossorigin>
+  <link rel="preload" href="snap/companies.json" as="fetch" crossorigin>
+  <link rel="preload" href="snap/market.json" as="fetch" crossorigin>
+  <link rel="preload" href="snap/market_results_limit_6.json" as="fetch" crossorigin>
+  <link rel="preload" href="snap/market_race.json" as="fetch" crossorigin>
+  <link rel="preload" href="snap/trust.json" as="fetch" crossorigin>
+  <link rel="preload" href="snap/redteam_latest.json" as="fetch" crossorigin>
+  <link rel="preload" href="fonts/SourceSans3-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/SourceSerif4-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The app's code and Home's code, fetched together instead of one import after another. -->
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/lib.js">
+  <link rel="modulepreload" href="js/fx.js">
+  <link rel="modulepreload" href="js/market.js">
+  <link rel="modulepreload" href="js/tour.js">
+  <link rel="modulepreload" href="js/charts.js">
+  <link rel="modulepreload" href="js/scene3d.js">
+  <link rel="modulepreload" href="js/race.js">
+  <link rel="modulepreload" href="js/pages/overview.js">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <link rel="stylesheet" href="css/dynamic.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/overview.css">
+  <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/ledger.css">
+  <link rel="stylesheet" href="css/guide.css">
+  <script>
+    // Theme before first paint, so a light-theme visitor never sees a dark flash.
+    (function () {
+      var t = localStorage.getItem("finsight-theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+      localStorage.removeItem("finsight-accent");            // one style now (Ledger); drop the old colour-theme choice
+      // The intro plays once per browser session, and never for visitors who prefer reduced motion.
+      if (sessionStorage.getItem("finsight-intro") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("no-splash");
+      sessionStorage.setItem("finsight-intro", "1");
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="splash" aria-hidden="true">
+    <div class="splash-in">
+      <span class="splash-mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19V5h11M7 12h9"/></svg></span>
+      <span class="splash-word"><span style="--i:0">F</span><span style="--i:1">i</span><span style="--i:2">n</span><span style="--i:3">S</span><span style="--i:4">i</span><span style="--i:5">g</span><span style="--i:6">h</span><span style="--i:7">t</span></span>
+    </div>
+  </div>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="topbar">
+    <div class="navbar">
+      <a class="brand" href="#/" aria-label="FinSight overview">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19V5h11M7 12h9"/></svg></span>
+        <span class="brand-name">FinSight</span>
+      </a>
+      <nav id="nav" aria-label="Main navigation"></nav>
+      <div class="nav-tools">
+        <button class="search-trigger" id="open-palette" aria-label="Search and commands">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <div class="timemachine" id="timemachine" title="Answer as FinSight would have on an earlier date">
+          <label for="asof"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>As of</span></label>
+          <input type="date" id="asof" aria-label="As known on">
+          <button class="icon-btn sm reset" id="asof-reset" aria-label="Back to today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+        <button class="icon-btn" id="tour-btn" aria-label="Take the guided tour" title="Guided tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><path d="M12 17.2h.01"/></svg></button>
+        <button class="icon-btn" id="theme" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+  <div class="tape" id="tape" aria-label="Latest closing prices"></div>
+  <div class="tm-banner" id="tm-banner"><div></div></div>
+  <div class="crumbs-bar"><div class="crumbs" id="crumbs"></div></div>
+
+  <main id="view" tabindex="-1"></main>
+  <footer class="site-foot">
+    <div class="foot-brand">
+      <span class="brand-name">FinSight</span>
+      <span class="status-pill"><i class="dot" id="api-dot"></i><span id="api-status">Connecting…</span></span>
+      <span class="status-sub" id="api-fresh"></span>
+    </div>
+    <span><b>Sources:</b> NSE XBRL filings and shareholding data; company annual reports and earnings-call transcripts; daily prices from Yahoo Finance.</span>
+    <span>For research only. Not investment advice.</span>
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Source viewer">
+    <div class="drawer-head"><h3 id="drawer-title"></h3><button class="icon-btn" id="drawer-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="palette" id="palette" role="dialog" aria-label="Command palette">
+    <div class="box"><input id="palette-input" placeholder="Jump to a company or page, or type a question…" autocomplete="off"><ul id="palette-list"></ul></div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+</body>
+</html>

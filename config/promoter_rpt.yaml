@@ -1,0 +1,41 @@
+# How to read promoter-group related-party transactions from each company's CONSOLIDATED related-party note
+# (finsight/analysis/promoter_rpt.py; Phase 4 carry-over). Layouts differ by company, so each one is described here.
+# `anchor` is a regex matched against each visual line of the page. Amounts are read from the PDF page itself and
+# cited by page. Promoter status comes from the shareholding data.
+#
+# layout:
+#   entity_columns  one table per year; columns are related-party groups; `promoter_columns` are summed;
+#                   `total_column`, if given, must equal the sum of all other columns on every row (self-check).
+#   year_columns    one table for the promoter group; columns are years, current year first.
+#   individuals     promoters are individuals: their transactions sit in the KMP / relatives tables. Not sized.
+
+TCS:
+  layout: entity_columns
+  promoter_group: Tata Sons Private Limited, its subsidiaries, and its associates / joint ventures and their subsidiaries
+  anchor: Transactions with related parties are as follows
+  period: "March 31, {fy}"                  # matched with spaces removed: FY2025 prints "ear en ed Marc h 31, 2025"
+  columns: [Tata Sons Private Limited, Subsidiaries of Tata Sons, Associates / joint ventures of Tata Sons group,
+            Other related parties, Total]
+  promoter_columns: [0, 1, 2]
+  total_column: 4
+  unit: crore
+
+HCLTECH:
+  layout: year_columns
+  promoter_group: entities under the significant influence of Mr. Shiv Nadar and his family (HCL Corporation, Vama
+    Sundari Investments, HCL Holdings, HCL Infotech and others listed in the note)
+  anchor: Transactions with related par\w* during the normal course of business   # FY2025 prints "paries"
+  columns: [current year, prior year]
+  unit: crore
+
+INFY:
+  layout: individuals
+  promoter_group: the founders and their families (individuals)
+
+PERSISTENT:
+  layout: individuals
+  promoter_group: Dr. Anand Deshpande and his family (individuals)
+
+PAYTM:
+  layout: individuals        # not reached: Paytm reports 0% promoter holding, so it has no promoter group
+  promoter_group: none

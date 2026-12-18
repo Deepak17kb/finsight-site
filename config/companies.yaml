@@ -1,0 +1,58 @@
+# FinSight company universe (26 companies, 3 segments).
+#
+# History of this list:
+#   - 5 companies named in the project brief (doc_coverage: true).
+#   - 9 proposed by Claude Code, then 12 more added at Deepak's request (2026-11-25).
+#   - 2026-11-25: Deepak delegated the final choice ("do whatever you want"), so
+#     the weakest fits were swapped out and the whole list marked confirmed:
+#       ANGELONE -> BSE         (market infrastructure; a broker is closer to traditional finance)
+#       AFFLE    -> TANLA       (AI messaging platform; Affle is ad-tech)
+#       NETWEB   -> MAPMYINDIA  (geospatial AI; Netweb is server hardware)
+#       HEXT     -> ZENSARTECH  (20+ yrs of history; Hexaware relisted only in 2025)
+#
+# Short price history (matters for prediction models / event studies):
+#   TATATECH (2023-11), KFINTECH (2022-12), MAPMYINDIA (2021-12),
+#   LATENTVIEW, PAYTM, POLICYBZR (2021-11).
+#
+# yf_ticker is checked live by scripts/fetch_prices.py; a ticker that returns
+# no data is reported, never silently skipped.
+
+market_index:
+  symbol: NIFTY_IT
+  name: NIFTY IT Index
+  yf_ticker: ^CNXIT
+
+companies:
+  # --- IT Services (8) ---
+  - {symbol: TCS,        name: Tata Consultancy Services, segment: IT Services,      yf_ticker: TCS.NS,        doc_coverage: true,  confirmed: true}
+  - {symbol: INFY,       name: Infosys,                   segment: IT Services,      yf_ticker: INFY.NS,       doc_coverage: true,  confirmed: true}
+  - {symbol: HCLTECH,    name: HCL Technologies,          segment: IT Services,      yf_ticker: HCLTECH.NS,    doc_coverage: true,  confirmed: true}
+  - {symbol: WIPRO,      name: Wipro,                     segment: IT Services,      yf_ticker: WIPRO.NS,      doc_coverage: false, confirmed: true}
+  - {symbol: TECHM,      name: Tech Mahindra,             segment: IT Services,      yf_ticker: TECHM.NS,      doc_coverage: false, confirmed: true}
+  # LTIMindtree now trades as "LTM Limited" (LTIM.NS returns no data as of 2026-11-25;
+  # LTM.NS history starts 2016-07-21 = L&T Infotech listing, so it is the same entity).
+  - {symbol: LTM,        name: LTM Ltd (formerly LTIMindtree), segment: IT Services, yf_ticker: LTM.NS,        doc_coverage: false, confirmed: true}
+  - {symbol: MPHASIS,    name: Mphasis,                   segment: IT Services,      yf_ticker: MPHASIS.NS,    doc_coverage: false, confirmed: true}
+  - {symbol: ZENSARTECH, name: Zensar Technologies,       segment: IT Services,      yf_ticker: ZENSARTECH.NS, doc_coverage: false, confirmed: true}
+
+  # --- AI & Engineering (11) ---
+  - {symbol: PERSISTENT, name: Persistent Systems,        segment: AI & Engineering, yf_ticker: PERSISTENT.NS, doc_coverage: true,  confirmed: true}
+  - {symbol: TATAELXSI,  name: Tata Elxsi,                segment: AI & Engineering, yf_ticker: TATAELXSI.NS,  doc_coverage: false, confirmed: true}
+  - {symbol: KPITTECH,   name: KPIT Technologies,         segment: AI & Engineering, yf_ticker: KPITTECH.NS,   doc_coverage: false, confirmed: true}
+  - {symbol: LTTS,       name: L&T Technology Services,   segment: AI & Engineering, yf_ticker: LTTS.NS,       doc_coverage: false, confirmed: true}
+  - {symbol: COFORGE,    name: Coforge,                   segment: AI & Engineering, yf_ticker: COFORGE.NS,    doc_coverage: false, confirmed: true}
+  - {symbol: CYIENT,     name: Cyient,                    segment: AI & Engineering, yf_ticker: CYIENT.NS,     doc_coverage: false, confirmed: true}
+  - {symbol: TATATECH,   name: Tata Technologies,         segment: AI & Engineering, yf_ticker: TATATECH.NS,   doc_coverage: false, confirmed: true}
+  - {symbol: HAPPSTMNDS, name: Happiest Minds Technologies, segment: AI & Engineering, yf_ticker: HAPPSTMNDS.NS, doc_coverage: false, confirmed: true}
+  - {symbol: LATENTVIEW, name: LatentView Analytics,      segment: AI & Engineering, yf_ticker: LATENTVIEW.NS, doc_coverage: false, confirmed: true}
+  - {symbol: TANLA,      name: Tanla Platforms (AI messaging), segment: AI & Engineering, yf_ticker: TANLA.NS,  doc_coverage: false, confirmed: true}
+  - {symbol: MAPMYINDIA, name: C.E. Info Systems (MapmyIndia), segment: AI & Engineering, yf_ticker: MAPMYINDIA.NS, doc_coverage: false, confirmed: true}
+
+  # --- Fintech (7) ---
+  - {symbol: PAYTM,      name: One 97 Communications (Paytm), segment: Fintech,      yf_ticker: PAYTM.NS,      doc_coverage: true,  confirmed: true}
+  - {symbol: POLICYBZR,  name: PB Fintech (PolicyBazaar),  segment: Fintech,         yf_ticker: POLICYBZR.NS,  doc_coverage: false, confirmed: true}
+  - {symbol: BSE,        name: BSE Ltd,                   segment: Fintech,          yf_ticker: BSE.NS,        doc_coverage: false, confirmed: true}
+  - {symbol: OFSS,       name: Oracle Financial Services Software, segment: Fintech, yf_ticker: OFSS.NS,       doc_coverage: false, confirmed: true}
+  - {symbol: CAMS,       name: Computer Age Management Services, segment: Fintech,   yf_ticker: CAMS.NS,       doc_coverage: false, confirmed: true}
+  - {symbol: CDSL,       name: Central Depository Services, segment: Fintech,        yf_ticker: CDSL.NS,       doc_coverage: false, confirmed: true}
+  - {symbol: KFINTECH,   name: KFin Technologies,         segment: Fintech,          yf_ticker: KFINTECH.NS,   doc_coverage: false, confirmed: true}

@@ -1,0 +1,159 @@
+/* Overview page: hero with the question box and the NIFTY IT chart, quality tiles, market bento, how-it-works strip. */
+
+/* ------------------------------------------------------------------------------------------------- hero */
+.ov-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 34px; align-items: stretch; padding: 18px 0 8px; }
+.ov-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.ov-title { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.02; margin: 16px 0 18px; letter-spacing: -0.03em; font-weight: 600; }
+.ov-title .ln { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.ov-title .ln > span { display: inline-block; animation: ov-rise 0.9s var(--out) both; }
+.ov-title .ln:nth-child(2) > span { animation-delay: 0.12s; }
+@keyframes ov-rise { from { opacity: 0; transform: translateY(0.5em); } to { opacity: 1; transform: none; filter: none; } }
+.ov-copy .lede { margin: 0 0 22px; animation: ov-fade 0.8s 0.25s var(--out) both; }
+@keyframes ov-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ov-ask { width: 100%; max-width: 640px; margin: 0; animation: ov-fade 0.8s 0.35s var(--out) both; }
+.ov-ask textarea {
+  flex: 1; border: 0; outline: none; resize: none; background: transparent; color: var(--text); font: 16px/1.5 var(--font);
+  padding: 9px 0; max-height: 160px; overflow: hidden;
+}
+.ov-ask .composer-inner { display: flex; align-items: flex-end; gap: 10px; }
+.ov-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; max-width: 680px; }
+.ov-chips .chip {
+  text-align: left; font-size: 13px; padding: 7px 13px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-2);
+  cursor: pointer; animation: ov-fade 0.6s calc(0.45s + var(--i) * 0.07s) var(--out) both; transition: color .2s, border-color .2s, transform .3s var(--spring);
+}
+.ov-chips .chip:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); transform: translateY(-2px); }
+
+/* ------------------------------------------------------------------------------------- NIFTY IT card */
+.ov-index { display: flex; flex-direction: column; gap: 6px; padding: 20px 20px 16px; min-height: 380px; position: relative; overflow: hidden;
+  animation: ov-fade 0.9s 0.2s var(--out) both; }
+.ov-index::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 80%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);;
+}
+.ix-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; position: relative; }
+.ix-name { font: 650 15px/1.2 var(--font); letter-spacing: 0.01em; }
+.ix-name .faint { font-weight: 400; }
+.ix-sub { font-size: 12.5px; margin-top: 3px; }
+.ix-num { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 4px; position: relative; }
+.ix-num > .num { font: 600 44px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.ix-chart { flex: 1; display: flex; flex-direction: column; min-height: 200px; margin-top: 8px; position: relative; }
+.ix-plot { position: relative; flex: 1; min-height: 190px; margin-right: 52px; cursor: crosshair; touch-action: pan-y; }
+.ix-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ix-plot .gl { stroke: var(--grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ix-plot .ln { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.ix-plot .ln.draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: ix-draw 1.6s 0.1s var(--out) forwards; }
+.ix-plot .ar { animation: ov-fade 1.2s 0.5s both; }
+@keyframes ix-draw { to { stroke-dashoffset: 0; } }
+.ix-plot .yl { position: absolute; right: -52px; transform: translateY(-50%); font: 500 11px/1 var(--mono); color: var(--text-3); width: 48px; text-align: left; }
+.ix-plot .xh { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--axis); opacity: 0; pointer-events: none; }
+.ix-plot .xd { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface-1), 0 0 14px var(--accent); opacity: 0; pointer-events: none; }
+.ix-plot.hover .xh, .ix-plot.hover .xd { opacity: 1; }
+.ix-x { display: flex; justify-content: space-between; margin: 6px 52px 0 0; font: 500 11px/1 var(--mono); color: var(--text-3); }
+.ix-moves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.ix-moves > div { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.ix-moves .faint { font-family: var(--mono); font-size: 11px; }
+
+/* ------------------------------------------------------------------------------------------- stat tiles */
+.ov-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 26px 0 8px; }
+.ov-stat { padding: 18px 20px; position: relative; overflow: hidden; animation: ov-fade 0.7s calc(0.3s + var(--i) * 0.08s) var(--out) both; }
+.ov-stat::after { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 1px; background: var(--grad); opacity: 0.55; }
+.ov-stat .k { font: 600 11px/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.ov-stat .v { font: 600 38px/1.1 var(--font-display); letter-spacing: -0.02em; margin: 10px 0 4px; font-variant-numeric: tabular-nums lining-nums; }
+.ov-stat .v small { font: 500 14px var(--font); color: var(--text-3); letter-spacing: 0; }
+.ov-stat .f { font-size: 13px; color: var(--text-2); }
+
+/* -------------------------------------------------------------------------------------------- market bento */
+.ov-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 34px 0 14px; }
+.ov-bar h2.section { margin: 0 0 2px; }
+.ov-bar .faint { font-size: 13px; }
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.bento > .card { padding: 18px 18px 14px; display: flex; flex-direction: column; min-width: 0; }
+.b-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.b-head h3 { margin: 0; font: 650 15px/1.2 var(--font); display: flex; align-items: center; gap: 8px; }
+.b-head h3 svg { color: var(--accent); }
+.b-head .faint { font-size: 12px; font-family: var(--mono); }
+.b-foot { margin-top: auto; padding-top: 12px; font-size: 12px; }
+
+.mv-label { font: 600 10.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin: 6px 0 4px; }
+.mv-label + .mv-row { margin-top: 0; }
+.mv-row {
+  display: grid; grid-template-columns: 8px 92px 1fr auto; align-items: center; gap: 10px; padding: 6px 8px; margin: 0 -8px;
+  border-radius: 10px; color: var(--text); text-decoration: none !important; transition: background .2s;
+}
+.mv-row:hover { background: var(--surface-2); }
+.mv-row b { font-size: 13.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
+.mv-row .bar { height: 6px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.mv-row .bar i { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 0.9s calc(var(--i) * 0.05s) var(--out); }
+.grown .mv-row .bar i { width: var(--w); }
+.mv-row .bar.up i { background: var(--up, var(--good)); }
+.mv-row .bar.down i { background: var(--down, var(--bad)); }
+.mv-none { font-size: 13px; padding: 4px 0; }
+
+.br-all { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.br-big { font: 600 34px/1 var(--font-display); }
+.br-all .mv, .br-c .mv { margin-left: 8px; }
+.br-bar { display: flex; gap: 2px; height: 10px; margin: 10px 0 4px; }
+.br-bar i { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 1s var(--out); }
+.grown .br-bar i { width: var(--w); }
+.br-bar i.up { background: var(--up, var(--good)); }
+.br-bar i.down { background: var(--down, var(--bad)); }
+.br-bar i.flat { background: var(--text-3); }
+.br-segs { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.br-row .br-bar { height: 7px; margin: 6px 0 0; }
+.br-row .br-bar i { transition-delay: calc(0.15s + var(--i) * 0.08s); }
+.br-top { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; gap: 8px; }
+.br-top .seg-dot { margin-right: 7px; }
+.br-segs { flex: 1; justify-content: space-between; }
+.br-ends { display: flex; justify-content: space-between; gap: 10px; margin-top: 7px; font-size: 12.5px; }
+.br-ends a { color: var(--text); text-decoration: none !important; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.br-ends a:hover b { color: var(--accent); }
+.br-ends .faint { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.rs-list { display: flex; flex-direction: column; }
+.rs-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 8px; margin: 0 -8px; border-radius: 10px;
+  color: var(--text); text-decoration: none !important; border-bottom: 1px solid var(--border); transition: background .2s;
+  animation: ov-fade .6s calc(var(--i) * 0.06s) var(--out) both;
+}
+.rs-row:last-child { border-bottom: 0; }
+.rs-row:hover { background: var(--surface-2); }
+.rs-l { display: flex; flex-direction: column; min-width: 0; }
+.rs-l b { font-size: 14px; }
+.rs-l .faint { font-size: 12px; }
+.rs-r { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.rs-r .num { font-weight: 650; font-variant-numeric: tabular-nums; }
+.rs-r small { color: var(--text-3); font-weight: 500; }
+
+/* ---------------------------------------------------------------------------------------- how it works */
+.ov-how-title { margin-top: 40px; }
+.ov-how { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; padding-top: 6px; }
+.how-step { padding: 18px; position: relative; z-index: 1; animation: ov-fade .7s calc(var(--i) * 0.08s) var(--out) both; }
+.how-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--grad-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent); margin-bottom: 14px; }
+.how-n { position: absolute; top: 18px; right: 18px; font: 500 11px/1 var(--mono); color: var(--text-3); }
+.how-step b { font: 600 18px/1.2 var(--font-display); }
+.how-step p { margin: 6px 0 0; font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
+.how-line { position: absolute; left: 4%; right: 4%; top: 25px; height: 1px; background: var(--border-strong); z-index: 0; overflow: hidden; }
+.how-line i { position: absolute; top: 0; left: 0; width: 18%; height: 1px; background: var(--grad); box-shadow: 0 0 10px var(--accent); animation: how-run 4.5s linear infinite; }
+@keyframes how-run { from { transform: translateX(-100%); } to { transform: translateX(560%); } }
+
+/* -------------------------------------------------------------------------------------------- responsive */
+@media (max-width: 1100px) {
+  .ov-hero { grid-template-columns: 1fr; }
+  .ov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .b-results { grid-column: span 2; }
+  .ov-how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .how-line { display: none; }
+}
+@media (max-width: 720px) {
+  .ov-stats, .bento, .ov-how { grid-template-columns: 1fr; }
+  .b-results { grid-column: auto; }
+  .ov-index { min-height: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-title .ln > span, .ov-copy .lede, .ov-ask, .ov-chips .chip, .ov-index, .ov-stat, .rs-row, .how-step, .ix-plot .ar { animation: none !important; }
+  .how-line i { animation: none; display: none; }
+  .mv-row .bar i, .br-bar i { transition: none; }
+}

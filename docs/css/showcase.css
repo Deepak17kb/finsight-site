@@ -1,0 +1,108 @@
+/* Showcase layer: shared accent tints, the intro, the 3D scenes (wave field, market skyline, company sphere),
+   a light beam around cards on hover and the "verified" stamp. Segment and status colours are untouched. Everything
+   that moves stops when the visitor prefers reduced motion. */
+
+/* ------------------------------------------------------------------------------------------ accent themes */
+/* Derived glows and tints follow from the accent tokens (Ledger sets them). */
+:root[data-accent] {
+  --info-bg: color-mix(in srgb, var(--accent) 11%, transparent);
+  --grad-soft: linear-gradient(115deg, color-mix(in srgb, var(--accent) 15%, transparent), color-mix(in srgb, var(--orb-2) 10%, transparent));
+  --glow: 0 14px 44px -16px color-mix(in srgb, var(--accent) 62%, transparent);
+}
+/* ----------------------------------------------------------------------------------------------- intro */
+.splash {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--bg); pointer-events: none;
+  animation: splash-out 0.6s 1.15s var(--out, ease) forwards;
+}
+.no-splash .splash { display: none; }
+.splash-in { display: flex; align-items: center; gap: 16px; }
+.splash-mark { width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center; background: var(--grad);
+  animation: splash-pop 0.7s cubic-bezier(.2, 1.4, .4, 1) both; box-shadow: var(--glow); }
+.splash-mark path { stroke: var(--accent-ink); stroke-dasharray: 40; stroke-dashoffset: 40; animation: splash-draw 0.7s 0.25s ease forwards; }
+.splash-word { font: 600 40px/1 var(--font-display); letter-spacing: -0.02em; color: var(--text); display: flex; overflow: hidden; }
+.splash-word span { display: inline-block; animation: splash-letter 0.6s calc(0.3s + var(--i) * 0.045s) cubic-bezier(.2, .9, .2, 1) both; }
+@keyframes splash-pop { from { transform: scale(0.4) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes splash-draw { to { stroke-dashoffset: 0; } }
+@keyframes splash-letter { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; clip-path: circle(0% at 50% 50%); } }
+@supports (clip-path: circle(0%)) { .splash { clip-path: circle(150% at 50% 50%); } }
+
+/* ------------------------------------------------------------------------------------------ wave field */
+.ov-hero { position: relative; isolation: isolate; }
+.ov-wave {
+  position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; top: -110px; height: calc(100% + 190px);
+  pointer-events: none; opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 62%, transparent 100%);
+  animation: ov-fade 1.4s 0.3s var(--out) both;
+}
+:root[data-theme="light"] .ov-wave { opacity: 0.75; }
+
+/* --------------------------------------------------------------------------------------- 3D scene cards */
+.scene-card { position: relative; overflow: hidden; padding: 18px 20px 14px; }
+.scene-card::before { display: none; }
+.scene-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+.scene-head h3 { margin: 0; font: 600 18px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.scene-head p { margin: 4px 0 0; color: var(--text-3); font-size: 13px; max-width: 640px; }
+.scene-tools { display: flex; gap: 6px; align-items: center; }
+.scene-tools .icon-btn { width: 32px; height: 32px; }
+.scene-canvas { display: block; width: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.scene-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+.scene-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-3); position: relative; z-index: 1; }
+.scene-legend { display: flex; gap: 14px; flex-wrap: wrap; }
+.scene-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.scene-legend i { width: 9px; height: 9px; border-radius: 3px; }
+.scene-legend .ring { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--accent); background: none; }
+.scene-hint { display: inline-flex; align-items: center; gap: 6px; }
+.scene-hint kbd { font: 600 10.5px/1 var(--mono); border: 1px solid var(--border-strong); border-radius: 5px; padding: 2px 5px; color: var(--text-2); }
+
+.sky-card { margin-top: 16px; }
+.sky-card .scene-canvas { height: clamp(320px, 42vw, 470px); margin: 4px 0 6px; }
+.sky-card::after { opacity: 0.35; }
+.sky-glow { position: absolute; inset: auto 10% -30% 10%; height: 60%; border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent); }
+
+.uni-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: center; margin: 4px 0 18px; }
+.uni-card .scene-canvas { height: 330px; }
+.uni-copy { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.uni-copy h3 { margin: 0; font: 600 22px/1.15 var(--font-display); }
+.uni-copy p { margin: 0; color: var(--text-2); font-size: 14px; }
+.uni-nums { display: flex; gap: 22px; flex-wrap: wrap; }
+.uni-nums div { display: flex; flex-direction: column; }
+.uni-nums b { font: 600 30px/1 var(--font-display); font-variant-numeric: tabular-nums lining-nums; }
+.uni-nums span { font: 600 10.5px/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+@media (max-width: 880px) { .uni-card { grid-template-columns: 1fr; } .uni-card .scene-canvas { height: 260px; } }
+
+/* ------------------------------------------------------------------------------- light beam around cards */
+@property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.beam { border: 1px solid var(--border); }
+.beam:hover {
+  border-color: transparent;
+  background: linear-gradient(var(--surface-1), var(--surface-1)) padding-box,
+    conic-gradient(from var(--beam), transparent 0 64%, color-mix(in srgb, var(--accent) 90%, transparent) 78%, var(--accent-2) 84%, transparent 92%) border-box,
+    linear-gradient(var(--border), var(--border)) border-box;
+  animation: beam-spin 2.6s linear infinite;
+}
+@keyframes beam-spin { to { --beam: 360deg; } }
+
+/* --------------------------------------------------------------------------------------- 3D flip tiles */
+.ov-stat { transform-style: preserve-3d; }
+.ov-stat .v { transition: transform 0.6s var(--spring); }
+.ov-stat:hover .v { transform: translateZ(24px) scale(1.04); }
+
+/* -------------------------------------------------------------------------------------- verified stamp */
+.verified:not(.warn) { position: relative; animation: stamp 0.7s cubic-bezier(.2, 1.5, .35, 1) both; }
+.verified:not(.warn)::after {
+  content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid var(--good); pointer-events: none;
+  animation: stamp-ring 0.9s 0.15s ease-out both;
+}
+@keyframes stamp { 0% { transform: scale(1.9) rotate(-9deg); opacity: 0; } 60% { opacity: 1; filter: none; } 100% { transform: none; } }
+@keyframes stamp-ring { from { transform: scale(0.9); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+
+/* ------------------------------------------------------------------------------------------ reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+  .ov-wave, .verified:not(.warn), .verified:not(.warn)::after { animation: none; }
+  .beam:hover { animation: none; }
+  .ov-stat:hover .v { transform: none; }
+}
